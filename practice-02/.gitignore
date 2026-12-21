@@ -7,3 +7,4 @@ native/*.lib
 native/*.obj
 native/*.pdb
 *.user
+TestResults/
