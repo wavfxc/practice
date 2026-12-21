@@ -1,0 +1,9 @@
+bin/
+obj/
+compare-tests/
+native/*.dll
+native/*.exp
+native/*.lib
+native/*.obj
+native/*.pdb
+*.user

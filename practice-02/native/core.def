@@ -1,0 +1,6 @@
+LIBRARY core
+EXPORTS
+    base_parse
+    base_format
+    base_convert
+    base_status_text
