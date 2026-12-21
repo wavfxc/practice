@@ -15,8 +15,4 @@
     <ProjectReference Include="..\PartA.Core\PartA.Core.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <InternalsVisibleTo Include="PartA.Tests" />
-  </ItemGroup>
-
 </Project>
