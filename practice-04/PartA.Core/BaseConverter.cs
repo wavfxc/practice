@@ -1,5 +1,4 @@
 using System;
-using System.Text;
 
 namespace PartA.Core
 {
@@ -67,38 +66,29 @@ namespace PartA.Core
         {
             CheckBase(numberBase);
 
+            // long.MinValue по основанию 2: знак и 64 цифры.
+            Span<char> buffer = stackalloc char[65];
+            int position = buffer.Length;
             ulong magnitude = value < 0
                 ? unchecked(0UL - (ulong)value)
                 : (ulong)value;
-            char[] digits = new char[64];
-            int count = 0;
+            ulong divisor = (ulong)numberBase;
 
-            // Цифры получаются от младшей к старшей.
+            // Цифры получаются от младшей к старшей и записываются с конца.
             do
             {
-                ulong digit = magnitude % (ulong)numberBase;
-                if (digit < 10UL)
-                {
-                    digits[count] = (char)('0' + (int)digit);
-                }
-                else
-                {
-                    digits[count] = (char)('A' + (int)digit - 10);
-                }
-                count++;
-                magnitude /= (ulong)numberBase;
+                ulong digit = magnitude % divisor;
+                buffer[--position] = (char)(digit < 10UL
+                    ? '0' + (int)digit
+                    : 'A' + (int)digit - 10);
+                magnitude /= divisor;
             } while (magnitude > 0UL);
 
-            StringBuilder result = new StringBuilder();
             if (value < 0)
             {
-                result.Append('-');
+                buffer[--position] = '-';
             }
-            for (int i = count - 1; i >= 0; i--)
-            {
-                result.Append(digits[i]);
-            }
-            return result.ToString();
+            return new string(buffer[position..]);
         }
 
         /// <summary>Основание toBase проверяется первым.</summary>
