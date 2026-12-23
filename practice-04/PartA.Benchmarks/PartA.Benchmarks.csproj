@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Если установлен только .NET 8 SDK: net8.0 -->
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <!-- BenchmarkDotNet нужны символы, чтобы показывать имена методов -->
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <!-- Запасной режим: -p:StopwatchOnly=true отключает пакет BenchmarkDotNet (см. run-benchmarks.md) -->
+  <PropertyGroup Condition="'$(StopwatchOnly)' == 'true'">
+    <DefineConstants>$(DefineConstants);STOPWATCH_ONLY</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(StopwatchOnly)' != 'true'">
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PartA.Core\PartA.Core.csproj" />
+  </ItemGroup>
+
+</Project>
