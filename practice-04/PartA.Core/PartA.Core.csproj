@@ -4,7 +4,7 @@
     <!-- Если установлен только .NET 8 SDK: net8.0 -->
     <TargetFramework>net8.0</TargetFramework>
     <LangVersion>12</LangVersion>
-    <Nullable>disable</Nullable>
+    <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <RootNamespace>PartA.Core</RootNamespace>
   </PropertyGroup>
