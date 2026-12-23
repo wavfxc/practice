@@ -4,10 +4,7 @@ using System.Text;
 namespace PartA.Core
 {
     /// <summary>Ошибка перевода. Message - текст ошибки из ТЗ.</summary>
-    public class BaseException : Exception
-    {
-        public BaseException(string message) : base(message) { }
-    }
+    public class BaseException(string message) : Exception(message) { }
 
     /// <summary>Перевод целых (long) между системами счисления 2..36.</summary>
     public static class BaseConverter
@@ -17,29 +14,25 @@ namespace PartA.Core
 
         public static long Parse(string s, int numberBase)
         {
-            if (s == null)
-            {
-                throw new ArgumentNullException("s");
-            }
+            ArgumentNullException.ThrowIfNull(s);
             CheckBase(numberBase);
 
-            int index = 0;
-            bool negative = false;
-            if (index < s.Length && s[index] == '-')
+            ReadOnlySpan<char> text = s.AsSpan();
+            bool negative = text is ['-', ..];
+            if (negative)
             {
-                negative = true;
-                index++;
+                text = text[1..];
             }
-            if (index >= s.Length)
+            if (text.IsEmpty)
             {
                 throw new BaseException("invalid digit");
             }
 
             // Сначала проверяем все цифры, как в C-версии: недопустимая
             // цифра важнее возможного переполнения.
-            for (int i = index; i < s.Length; i++)
+            foreach (char c in text)
             {
-                int digit = DigitValue(s[i]);
+                int digit = DigitValue(c);
                 if (digit < 0 || digit >= numberBase)
                 {
                     throw new BaseException("invalid digit");
@@ -52,9 +45,9 @@ namespace PartA.Core
                 : (ulong)long.MaxValue;
             ulong value = 0UL;
 
-            for (int i = index; i < s.Length; i++)
+            foreach (char c in text)
             {
-                ulong digit = (ulong)DigitValue(s[i]);
+                ulong digit = (ulong)DigitValue(c);
                 if (value > (limit - digit) / (ulong)numberBase)
                 {
                     throw new BaseException("overflow");
@@ -62,15 +55,12 @@ namespace PartA.Core
                 value = value * (ulong)numberBase + digit;
             }
 
-            if (!negative)
+            return (negative, value == limit) switch
             {
-                return (long)value;
-            }
-            if (value == limit)
-            {
-                return long.MinValue;
-            }
-            return -(long)value;
+                (false, _) => (long)value,
+                (true, true) => long.MinValue,
+                _ => -(long)value
+            };
         }
 
         public static string Format(long value, int numberBase)
@@ -121,27 +111,18 @@ namespace PartA.Core
 
         private static void CheckBase(int numberBase)
         {
-            if (numberBase < MinBase || numberBase > MaxBase)
+            if (numberBase is < MinBase or > MaxBase)
             {
                 throw new BaseException("base out of range");
             }
         }
 
-        private static int DigitValue(char c)
+        private static int DigitValue(char c) => c switch
         {
-            if (c >= '0' && c <= '9')
-            {
-                return c - '0';
-            }
-            if (c >= 'A' && c <= 'Z')
-            {
-                return c - 'A' + 10;
-            }
-            if (c >= 'a' && c <= 'z')
-            {
-                return c - 'a' + 10;
-            }
-            return -1;
-        }
+            >= '0' and <= '9' => c - '0',
+            >= 'A' and <= 'Z' => c - 'A' + 10,
+            >= 'a' and <= 'z' => c - 'a' + 10,
+            _ => -1
+        };
     }
 }
