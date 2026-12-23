@@ -18,24 +18,10 @@ namespace PartA.Core
 
             ReadOnlySpan<char> text = s.AsSpan();
             bool negative = text is ['-', ..];
-            if (negative)
-            {
-                text = text[1..];
-            }
-            if (text.IsEmpty)
+            ReadOnlySpan<char> digits = negative ? text[1..] : text;
+            if (digits.IsEmpty)
             {
                 throw new BaseException("invalid digit");
-            }
-
-            // Сначала проверяем все цифры, как в C-версии: недопустимая
-            // цифра важнее возможного переполнения.
-            foreach (char c in text)
-            {
-                int digit = DigitValue(c);
-                if (digit < 0 || digit >= numberBase)
-                {
-                    throw new BaseException("invalid digit");
-                }
             }
 
             // Модуль long.MinValue на единицу больше long.MaxValue.
@@ -43,23 +29,33 @@ namespace PartA.Core
                 ? (ulong)long.MaxValue + 1UL
                 : (ulong)long.MaxValue;
             ulong value = 0UL;
+            bool overflow = false;
 
-            foreach (char c in text)
+            // Один проход по цифрам. Переполнение запоминается флагом и
+            // выбрасывается после цикла: недопустимая цифра важнее
+            // возможного переполнения, как в C-версии.
+            foreach (char c in digits)
             {
-                ulong digit = (ulong)DigitValue(c);
-                if (value > (limit - digit) / (ulong)numberBase)
+                int digitValue = DigitValue(c);
+                if (digitValue < 0 || digitValue >= numberBase)
                 {
-                    throw new BaseException("overflow");
+                    throw new BaseException("invalid digit");
                 }
-                value = value * (ulong)numberBase + digit;
+
+                ulong digit = (ulong)digitValue;
+                overflow |= value > (limit - digit) / (ulong)numberBase;
+                value = overflow ? value : value * (ulong)numberBase + digit;
             }
 
-            return (negative, value == limit) switch
+            if (overflow)
             {
-                (false, _) => (long)value,
-                (true, true) => long.MinValue,
-                _ => -(long)value
-            };
+                throw new BaseException("overflow");
+            }
+            if (!negative)
+            {
+                return (long)value;
+            }
+            return value == limit ? long.MinValue : -(long)value;
         }
 
         public static string Format(long value, int numberBase)
