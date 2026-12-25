@@ -57,9 +57,9 @@ namespace Cafe
             return Active.SelectMany(o => o.Lines)
                 .GroupBy(l => l.Dish.Name)
                 .Select(g => (Name: g.Key, Portions: g.Sum(l => l.Quantity)))
-                .Take(n)
                 .OrderByDescending(x => x.Portions)
                 .ThenBy(x => x.Name, StringComparer.Ordinal)
+                .Take(n)
                 .ToList();
         }
 
