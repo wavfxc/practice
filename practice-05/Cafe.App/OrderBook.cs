@@ -28,7 +28,7 @@ namespace Cafe
         public static void Export(string path, string text)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
-            var writer = new StreamWriter(path, false, new UTF8Encoding(false));
+            using var writer = new StreamWriter(path, false, new UTF8Encoding(false));
             writer.Write(text);
         }
 
