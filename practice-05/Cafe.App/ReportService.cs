@@ -38,10 +38,10 @@ namespace Cafe
         /// <summary>Выручка в копейках по всем заказам.</summary>
         public long RevenueKopecks()
         {
-            int total = 0;
+            long total = 0;
             foreach (Order o in Active)
                 foreach (OrderLine line in o.Lines)
-                    total += line.Dish.PriceKopecks * line.Quantity;
+                    total += (long)line.Dish.PriceKopecks * line.Quantity;
             return total;
         }
 
