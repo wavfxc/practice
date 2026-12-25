@@ -91,7 +91,7 @@ namespace Cafe
                     break;
                 case "7":
                     MenuItem dish = menu.FindByName(a[1]);
-                    Console.WriteLine(menu.GetCategoryPath(dish.Category));
+                    Console.WriteLine(dish == null ? "Нет такого блюда" : menu.GetCategoryPath(dish.Category));
                     break;
                 case "8":
                     foreach (Order o in reports.LastOrders(int.Parse(a[1])))
