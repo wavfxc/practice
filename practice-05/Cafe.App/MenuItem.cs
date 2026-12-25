@@ -74,7 +74,7 @@ namespace Cafe
         {
             _parents.TryGetValue(category, out string parent);
             if (string.IsNullOrEmpty(parent)) return category;
-            return GetCategoryPath(category) + " > " + category;
+            return GetCategoryPath(parent) + " > " + category;
         }
     }
 }
