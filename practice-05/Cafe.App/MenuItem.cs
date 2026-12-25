@@ -65,7 +65,7 @@ namespace Cafe
         {
             var found = new List<MenuItem>();
             foreach (MenuItem item in _items)
-                if (item.DiscountedPrice == price) found.Add(item);
+                if (Math.Round(item.DiscountedPrice, 2) == Math.Round(price, 2)) found.Add(item);
             return found;
         }
 
