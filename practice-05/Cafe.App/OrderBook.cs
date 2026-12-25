@@ -48,7 +48,7 @@ namespace Cafe
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
             if (File.Exists(path)) File.Delete(path);
-            SaveToCloudAsync(path, orders);
+            await SaveToCloudAsync(path, orders);
             return File.Exists(path) ? File.ReadAllLines(path).Length : 0;
         }
     }
