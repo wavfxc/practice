@@ -59,7 +59,7 @@ namespace Cafe
         public Order Repeat(int newId, DateTime time)
         {
             var copy = new Order(newId, time, Table);
-            copy.Lines = Lines;
+            copy.Lines = new List<OrderLine>(Lines);
             return copy;
         }
     }
