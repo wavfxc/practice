@@ -64,7 +64,7 @@ namespace Cafe
             var orders = new List<Order>();
             Order current = null;
             int read = 0;
-            for (int i = 1; i < lines.Length - 1; i++)
+            for (int i = 1; i < lines.Length; i++)
             {
                 if (lines[i].Length == 0) continue;
                 read++;
