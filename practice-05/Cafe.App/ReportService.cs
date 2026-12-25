@@ -21,7 +21,7 @@ namespace Cafe
         {
             var result = new List<Order>();
             foreach (Order o in Active)
-                if (o.Time >= from || o.Time < to) result.Add(o);
+                if (o.Time >= from && o.Time < to) result.Add(o);
             return result;
         }
 
